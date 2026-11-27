@@ -1,51 +1,10 @@
-                          # ate the food
-                score = score + POINTS_PER_FOOD
-                grow = grow + GROW_PER_FOOD
-                food = place_food(snake)
-            if grow > 0:
-                grow = grow - 1                              # keep the tail: snake grows
-            else:
-                snake.pop()                                  # remove the tail: same length
-
-    # ---- 3. DRAW: paint the new frame ----
-    draw_game(snake, food, score)
-    if game_over:
-        draw_text("GAME OVER", HEIGHT // 2 - 40)
-        draw_text("Score: " + str(score) + "   R = play again   Q = quit", HEIGHT // 2)
-    pygame.display.flip()
-    clock.tick(SPEED)
-
-pygame.quit()# ============================================================
+# ============================================================
 #  SNAKE GAME (pygame)
 #  Arrow keys to move. Eat the food, don't hit yourself.
 #  Run it:  python snake_game.py   (inside your activated venv)
 # ============================================================
 import random
-import pygame(0, -1)
-            elif event.key == pygame.K_DOWN and direction != (0, -1):
-                direction = (0, 1)
-            elif event.key == pygame.K_LEFT and direction != (1, 0):
-                direction = (-1, 0)
-            elif event.key == pygame.K_RIGHT and direction != (-1, 0):
-                direction = (1, 0)
-
-    # ---- 2. UPDATE: move the snake and check what happened ----
-    if not game_over:
-        head_x, head_y = snake[0]w_head = (head_x + direction[0], head_y + direction[1])
-
-        if WALLS_KILL:
-            if new_head[0] < 0 or new_head[0] >= GRID_WIDTH or new_head[1] < 0 or new_head[1] >= GRID_HEIGHT:
-                game_over = True
-        else:                                                # wrap around
-            new_head = (new_head[0] % GRID_WIDTH, new_head[1] % GRID_HEIGHT)
-
-        if new_head in snake:                                # hit itself
-            game_over = True
-
-        if not game_over:
-            snake.insert(0, new_head)                        # add the new head
-            if new_head == food:    
-        ne
+import pygame
 
 # ============================================================
 #  PART 1: GAME SETTINGS  (safe to change: start here!)
@@ -151,5 +110,45 @@ while running:
                     running = False
             # The "!=" checks stop the snake from turning back into itself
             elif event.key == pygame.K_UP and direction != (0, 1):
+                direction = (0, -1)
+            elif event.key == pygame.K_DOWN and direction != (0, -1):
+                direction = (0, 1)
+            elif event.key == pygame.K_LEFT and direction != (1, 0):
+                direction = (-1, 0)
+            elif event.key == pygame.K_RIGHT and direction != (-1, 0):
+                direction = (1, 0)
 
-                direction =
+    # ---- 2. UPDATE: move the snake and check what happened ----
+    if not game_over:
+        head_x, head_y = snake[0]
+        new_head = (head_x + direction[0], head_y + direction[1])
+
+        if WALLS_KILL:
+            if new_head[0] < 0 or new_head[0] >= GRID_WIDTH or new_head[1] < 0 or new_head[1] >= GRID_HEIGHT:
+                game_over = True
+        else:                                                # wrap around
+            new_head = (new_head[0] % GRID_WIDTH, new_head[1] % GRID_HEIGHT)
+
+        if new_head in snake:                                # hit itself
+            game_over = True
+
+        if not game_over:
+            snake.insert(0, new_head)                        # add the new head
+            if new_head == food:                             # ate the food
+                score = score + POINTS_PER_FOOD
+                grow = grow + GROW_PER_FOOD
+                food = place_food(snake)
+            if grow > 0:
+                grow = grow - 1                              # keep the tail: snake grows
+            else:
+                snake.pop()                                  # remove the tail: same length
+
+    # ---- 3. DRAW: paint the new frame ----
+    draw_game(snake, food, score)
+    if game_over:
+        draw_text("GAME OVER", HEIGHT // 2 - 40)
+        draw_text("Score: " + str(score) + "   R = play again   Q = quit", HEIGHT // 2)
+    pygame.display.flip()
+    clock.tick(SPEED)
+
+pygame.quit()
