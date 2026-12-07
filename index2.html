@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Venn's personal website: about me, hobbies, memories, achievements, skills, dreams and photos.">
+  <title>Venn | All About Me</title>
+
+  <style>
+    /* ===== COLORS (change these in ONE place) ===== */
+    :root {
+      --dark: #1e3c72;
+      --mid: #2a8ff7;
+      --light: #7fd1ff;
+      --bg: #eef6ff;
+      --text: #2b2b2b;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+
+    /* ===== NAVIGATION MENU ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--dark);
+      display: flex;
+      gap: 0.25rem;
+      padding: 0.5rem;
+      overflow-x: auto;           /* swipe sideways on small phones */
+      white-space: nowrap;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.95rem;
+    }
+    nav a:hover, nav a:focus { background: var(--mid); }
+
+    /* ===== HOME / WELCOME ===== */
+    #home {
+      background: linear-gradient(135deg, var(--dark), var(--mid), var(--light));
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .profile {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid white;
+      margin: 0 auto 1rem;
+      background: #cfe8ff;
+    }
+    #home h1 { margin: 0.25rem 0; font-size: 2.2rem; }
+    .tagline { font-style: italic; font-size: 1.1rem; }
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background: white;
+      color: var(--dark);
+      padding: 0.7rem 1.4rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* ===== GENERAL SECTIONS ===== */
+    section { max-width: 950px; margin: 0 auto; padding: 2.5rem 1rem; }
+    section h2 { color: var(--dark); text-align: center; font-size: 1.8rem; margin-top: 0; }
+    section h3 { color: var(--dark); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 0.75rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #dbeafe;
+    }
+    .card.text-card { text-align: left; padding: 1rem; }
+    .card.text-card img { margin-bottom: 0.75rem; }
+
+    .alt { background: white; max-width: none; }
+    .alt > .inner { max-width: 950px; margin: 0 auto; }
+
+    ul.clean { padding-left: 1.2rem; }
+
+    /* ===== SKILL BARS ===== */
+    .skill { margin: 0.9rem 0; }
+    .skill-top { display: flex; justify-content: space-between; font-weight: bold; }
+    .bar { background: #d6e9ff; border-radius: 20px; height: 14px; overflow: hidden; }
+    .bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--mid), var(--light));
+      border-radius: 20px;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; }
+    figure { margin: 0; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    figure img { width: 100%; height: 170px; object-fit: cover; background: #dbeafe; }
+    figcaption { padding: 0.5rem; font-size: 0.9rem; text-align: center; }
+
+    /* ===== CONTACT ===== */
+    form label { display: block; margin-top: 0.9rem; font-weight: bold; }
+    form input, form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.25rem;
+      border: 1px solid #aac8ee;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    form button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.6rem;
+      border: 0;
+      border-radius: 25px;
+      background: var(--mid);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .socials { text-align: center; margin-top: 1.5rem; }
+    .socials a { color: var(--dark); font-weight: bold; margin: 0 0.6rem; }
+
+    footer {
+      background: linear-gradient(135deg, var(--dark), var(--mid), var(--light));
+      color: white;
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    /* ===== MUSIC BUTTON ===== */
+    #musicBtn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 30px;
+      background: var(--mid);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      z-index: 20;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION MENU ===== -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#memories">Memories</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#skills">Skills</a>
+    <a href="#dreams">Dreams</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ===== 1. HOME / WELCOME ===== -->
+  <header id="home">
+    <img class="profile" src="images/me.jpg" alt="Profile picture of Ervin Paulin (Venn)">
+    <h1>Ervin Paulin &ldquo;Venn&rdquo;</h1>
+    <p class="tagline">Where the circles overlap: an ambivert with big dreams.</p>
+    <p>Welcome to my website! I'm so happy you're here. Take a look around and get to know me.</p>
+    <a class="btn" href="#about">Get to know me</a>
+  </header>
+
+  <!-- ===== 2. ABOUT ME ===== -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      Hi! My name is <strong>Ervin Paulin</strong>, but I go by <strong>Venn</strong>.
+      I'm 18 years old, born on September 6, 2008, from Lucena City.
+    </p>
+    <p>
+      Because my name sounds like a surname, people call me Poline or Vin, and my family
+      calls me Bevin or Vivin. Venn is my favorite, and it's the one nickname nobody ever
+      guessed. It comes from the Venn diagram, which fits me because I'm an
+      <strong>ambivert</strong>: a little introvert, a little extrovert, right where the
+      circles overlap.
+    </p>
+    <p>
+      I'm a proud member of the <strong>Iglesia Ni Cristo</strong>. I value faith,
+      friendship, and kindness, and I like to be someone people can count on.
+    </p>
+    <!-- Edit: add a sentence about your personality or values here -->
+  </section>
+
+  <!-- ===== 3. HOBBIES AND INTERESTS ===== -->
+  <div class="alt">
+    <section id="hobbies" class="inner" style="max-width:950px;">
+      <h2>My Hobbies and Interests</h2>
+      <p style="text-align:center;">Here's what I love doing in my free time!</p>
+
+      <div class="grid">
+        <div class="card">
+          <img src="images/hobby1.jpg" alt="Online games">
+          <h3>Gaming</h3>
+          <p>Online FPS games and adventure sandboxes, especially with friends.</p>
+        </div>
+        <div class="card">
+          <img src="images/hobby2.jpg" alt="Music">
+          <h3>Music</h3>
+          <p>I love listening to music. My favorites: [write your favorite songs or artists].</p>
+        </div>
+        <div class="card">
+          <img src="images/hobby3.jpg" alt="Anime">
+          <h3>Anime</h3>
+          <p>I enjoy watching anime. My favorites: [write your favorite anime].</p>
+        </div>
+        <div class="card">
+          <img src="images/hobby4.jpg" alt="Sports">
+          <h3>Sports</h3>
+          <p>Chess (even if I'm not that good), billiards, and volleyball for fun.</p>
+        </div>
+        <div class="card">
+          <img src="images/hobby5.jpg" alt="My drawings">
+          <h3>Drawing</h3>
+          <p>I'm teaching myself how to draw whenever I'm bored.</p>
+        </div>
+      </div>
+
+      <h3 style="text-align:center; margin-top:2rem;">Things I Like 💙</h3>
+      <div class="grid">
+        <div class="card"><img src="images/like1.jpg" alt="Playing online with friends"><p>Playing online with my friends</p></div>
+        <div class="card"><img src="images/like2.jpg" alt="Hanging out with friends"><p>Hanging out with friends, even if we're just wandering aimlessly</p></div>
+        <div class="card"><img src="images/like3.jpg" alt="Cats"><p>CATS!</p></div>
+        <div class="card"><img src="images/like4.jpg" alt="Being a Secretariat"><p>Being a Secretariat!</p></div>
+        <div class="card"><img src="images/like5.jpg" alt="Love languages"><p>My love languages: words of affirmation and acts of service</p></div>
+      </div>
+
+      <h3 style="text-align:center; margin-top:2rem;">Things I Dislike 💔</h3>
+      <div class="grid">
+        <div class="card"><img src="images/dislike1.jpg" alt="Cheating storylines"><p>Cheating storylines (NTR)</p></div>
+        <div class="card"><img src="images/dislike2.jpg" alt="Arrogant people"><p>Arrogant people</p></div>
+        <div class="card"><img src="images/dislike3.jpg" alt="Noisy places"><p>Noisy places</p></div>
+        <div class="card"><img src="images/dislike4.jpg" alt="Being accused"><p>Being accused of things I didn't do</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 4. UNFORGETTABLE MEMORIES ===== -->
+  <section id="memories">
+    <h2>My Unforgettable Memories</h2>
+    <div class="grid">
+      <div class="card text-card">
+        <img src="images/memory1.jpg" alt="Memory 1">
+        <h3>[Memory title 1]</h3>
+        <p>[Tell the story in 2-3 sentences. What happened, and why does it matter to you?]</p>
+      </div>
+      <div class="card text-card">
+        <img src="images/memory2.jpg" alt="Memory 2">
+        <h3>[Memory title 2]</h3>
+        <p>[Tell the story in 2-3 sentences. What happened, and why does it matter to you?]</p>
+      </div>
+      <div class="card text-card">
+        <img src="images/memory3.jpg" alt="Memory 3">
+        <h3>[Memory title 3]</h3>
+        <p>[Tell the story in 2-3 sentences. What happened, and why does it matter to you?]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. ACHIEVEMENTS ===== -->
+  <div class="alt">
+    <section id="achievements" class="inner" style="max-width:950px;">
+      <h2>My Achievements</h2>
+      <ul class="clean">
+        <li><strong>Secretariat</strong> of the Local Congregation of Lucena City (Iglesia Ni Cristo).</li>
+        <li><strong>Kagawad Officer</strong> for INC kids (Pagsamba ng Kabataan, PNK).</li>
+        <li>Teaching myself how to draw, and improving little by little.</li>
+        <li>[Add a school award, certificate, competition, or personal milestone.]</li>
+        <li>[Add something that made you feel successful.]</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===== 6. SKILLS AND TALENTS ===== -->
+  <section id="skills">
+    <h2>My Skills and Talents</h2>
+
+    <div class="skill">
+      <div class="skill-top"><span>🎯 Teamwork and Communication</span><span>70%</span></div>
+      <div class="bar"><span style="width:70%"></span></div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span>📋 Organization (Secretariat work)</span><span>80%</span></div>
+      <div class="bar"><span style="width:90%"></span></div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span>🎮 Gaming and Strategy</span><span>99%</span></div>
+      <div class="bar"><span style="width:90%"></span></div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span>✏️ Drawing</span><span>50%</span></div>
+      <div class="bar"><span style="width:50%"></span></div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span>💻 Basic Web Design (HTML and CSS)</span><span>30%</span></div>
+      <div class="bar"><span style="width:30%"></span></div>
+    </div>
+    <!-- Edit the numbers and names above to match you! -->
+  </section>
+
+  <!-- ===== 7. DREAMS AND FUTURE GOALS ===== -->
+  <div class="alt">
+    <section id="dreams" class="inner" style="max-width:950px;">
+      <h2>My Dreams and Future Goals</h2>
+      <div class="grid">
+        <div class="card text-card">
+          <h3>🌱 Short-Term Goals</h3>
+          <p>[What do you want to achieve this year or this semester?]</p>
+        </div>
+        <div class="card text-card">
+          <h3>🚀 Long-Term Goals</h3>
+          <p>[Where do you see yourself in the future?]</p>
+        </div>
+        <div class="card text-card">
+          <h3>💼 Dream Career</h3>
+          <p>[Your dream profession, and why you chose it.]</p>
+        </div>
+        <div class="card text-card">
+          <h3>📅 In 5 Years</h3>
+          <p>[What do you want to have achieved?]</p>
+        </div>
+      </div>
+      <h3 style="text-align:center; margin-top:1.5rem;">How I Plan to Get There</h3>
+      <p>[Write your plan: study hard, practice every day, ask for help, stay faithful...]</p>
+    </section>
+  </div>
+
+  <!-- ===== 8. PHOTO GALLERY ===== -->
+  <section id="gallery">
+    <h2>Photo Gallery</h2>
+    <div class="gallery">
+      <figure><img src="images/gallery1.jpg" alt="Gallery photo 1"><figcaption>[Caption 1]</figcaption></figure>
+      <figure><img src="images/gallery2.jpg" alt="Gallery photo 2"><figcaption>[Caption 2]</figcaption></figure>
+      <figure><img src="images/gallery3.jpg" alt="Gallery photo 3"><figcaption>[Caption 3]</figcaption></figure>
+      <figure><img src="images/gallery4.jpg" alt="Gallery photo 4"><figcaption>[Caption 4]</figcaption></figure>
+      <figure><img src="images/gallery5.jpg" alt="Gallery photo 5"><figcaption>[Caption 5]</figcaption></figure>
+      <figure><img src="images/gallery6.jpg" alt="Gallery photo 6"><figcaption>[Caption 6]</figcaption></figure>
+      <figure><img src="images/gallery7.jpg" alt="Gallery photo 7"><figcaption>[Caption 7]</figcaption></figure>
+      <figure><img src="images/gallery8.jpg" alt="Gallery photo 8"><figcaption>[Caption 8]</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== 9. CONTACT ===== -->
+  <div class="alt">
+    <section id="contact" class="inner" style="max-width:950px;">
+      <h2>Connect With Me</h2>
+      <p style="text-align:center;">Want to say hi? Send me a message!</p>
+
+      <!-- Change YOUR_EMAIL@example.com to your real email -->
+      <form action="mailto:YOUR_EMAIL@example.com" method="post" enctype="text/plain">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div class="socials">
+        <!-- Replace the # with your real links, or delete what you don't use -->
+        <a href="#" target="_blank" rel="noopener">Facebook</a>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Made with 💙 by Venn &copy; 2026</p>
+    <p><a href="#home" style="color:white;">Back to top ↑</a></p>
+  </footer>
+
+  <!-- ===== BACKGROUND MUSIC (needs music/song.mp3) ===== -->
+  <audio id="bgm" src="music/song.mp3" loop></audio>
+  <button id="musicBtn" onclick="toggleMusic()">🎵 Play</button>
+
+  <script>
+    function toggleMusic() {
+      var music = document.getElementById("bgm");
+      var btn = document.getElementById("musicBtn");
+      if (music.paused) {
+        music.play();
+        btn.textContent = "⏸ Pause";
+      } else {
+        music.pause();
+        btn.textContent = "🎵 Play";
+      }
+    }
+  </script>
+
+</body>
+</html>
